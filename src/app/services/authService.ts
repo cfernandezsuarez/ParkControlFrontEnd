@@ -55,4 +55,9 @@ export class AuthService {
 
     return { nombre: payload.sub, rol: payload.rol }
   }
+
+  actualizarToken(nuevoToken: string) {
+    sessionStorage.setItem(this.TOKEN, nuevoToken);
+    this.usuario.set(this.leerSesion());
+  }
 }

@@ -18,3 +18,8 @@ export interface UsuarioSession {
   nombre: string;
   rol: Rol;
 }
+
+export interface ActualizarPerfilRequest {
+  nombre?: string;
+  password?: string;
+}
