@@ -19,6 +19,7 @@ import {Cajero} from './pages/dashboard/cajero/cajero';
 import {Abonados} from './pages/dashboard/abonados/abonados';
 import {Promociones} from './pages/promociones/promociones';
 import {PlazasAdmin} from './pages/dashboard/plazas-admin/plazas-admin';
+import {Settings} from './pages/dashboard/settings/settings';
 
 export const routes: Routes = [
   // 1. ZONA PÚBLICA
@@ -108,6 +109,14 @@ export const routes: Routes = [
         component: PlazasAdmin,
         canActivate: [rolGuard],
         data: { roles: ['ADMIN'] },
+      },
+
+      // TODOS
+      {
+        path: 'settings',
+        component: Settings,
+        canActivate: [rolGuard],
+        data: { roles: ['ABONADO', 'OPERADOR', 'ADMIN'] },
       }
     ],
   },

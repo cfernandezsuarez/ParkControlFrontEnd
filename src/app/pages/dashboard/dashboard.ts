@@ -1,10 +1,10 @@
 import {Component, signal, inject} from '@angular/core';
 import {AuthService} from '../../services/authService';
 import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import { LucideLogOut, LucideMenu } from '@lucide/angular';
+import {LucideLogOut, LucideMenu, LucideSettings} from '@lucide/angular';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, LucideLogOut, LucideMenu],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, LucideLogOut, LucideMenu, LucideSettings],
   selector: 'app-dashboard',
   standalone: true,
   styleUrl: './dashboard.css',
