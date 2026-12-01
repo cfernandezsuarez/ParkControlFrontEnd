@@ -24,6 +24,7 @@ export class TicketService {
     let params  = new HttpParams().set('page', page).set('size', size);
 
     if (filtros?.estado) params = params.set('estado', filtros.estado);
+    if (filtros?.matricula) params = params.set('matricula', filtros.matricula);
     if (filtros?.precioMin) params = params.set('precioMin', filtros.precioMin);
     if (filtros?.precioMax) params = params.set('precioMax', filtros.precioMax);
     if (filtros?.minutosMin) params = params.set('minutosMin', filtros.minutosMin);

@@ -30,6 +30,7 @@ export class Tickets implements OnInit {
   filtroEstado = signal<EstadoTicket | null>(null);
   filtroPrecioMin = signal<number | null>(null);
   filtroPrecioMax = signal<number | null>(null);
+  filtroMatricula = signal<string>('');
 
   ngOnInit() {
     this.cargarTickets();
@@ -41,6 +42,7 @@ export class Tickets implements OnInit {
 
     const filtros = {
       estado: this.filtroEstado() || undefined,
+      matricula: this.filtroMatricula() || undefined,
       precioMin: this.filtroPrecioMin() || undefined,
       precioMax: this.filtroPrecioMax() || undefined
     };
@@ -66,6 +68,7 @@ export class Tickets implements OnInit {
 
   limpiarFiltros() {
     this.filtroEstado.set(null);
+    this.filtroMatricula.set('');
     this.filtroPrecioMin.set(null);
     this.filtroPrecioMax.set(null);
     this.page.set(0);
