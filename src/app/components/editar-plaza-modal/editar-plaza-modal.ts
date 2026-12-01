@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PlazaService } from '../../services/plazaService';
 import { Plazas } from '../../models/plazas';
-import { EstadoPlaza } from '../../models/enums';
+import { EstadoPlaza, TipoPlaza } from '../../models/enums';
 
 @Component({
   selector: 'app-editar-plaza-modal',
@@ -16,13 +16,15 @@ export class EditarPlazaModal implements OnChanges {
 
   private plazaService = inject(PlazaService);
 
+  protected readonly tiposPlaza = Object.values(TipoPlaza);
   protected readonly estadosPlaza = Object.values(EstadoPlaza);
 
   @Input() plaza!: Plazas;
   @Output() cerrar = new EventEmitter<void>();
   @Output() plazaActualizada = new EventEmitter<void>();
 
-  numero = '';
+  planta: number | null = null;
+  tipo: TipoPlaza = TipoPlaza.NORMAL;
   estado: EstadoPlaza = EstadoPlaza.LIBRE;
 
   actualizando = signal<boolean>(false);
@@ -30,13 +32,14 @@ export class EditarPlazaModal implements OnChanges {
 
   ngOnChanges() {
     if (this.plaza) {
-      this.numero = String(this.plaza.numero);
+      this.planta = this.plaza.planta;
+      this.tipo = this.plaza.tipo;
       this.estado = this.plaza.estado;
     }
   }
 
   guardar() {
-    if (!this.numero.trim() || !this.estado) {
+    if (this.planta === null || !this.tipo || !this.estado) {
       this.error.set('Todos los campos son obligatorios');
       return;
     }
@@ -45,7 +48,8 @@ export class EditarPlazaModal implements OnChanges {
     this.error.set(null);
 
     this.plazaService.actualizarPlaza(this.plaza.id, {
-      numero: this.numero.trim().toUpperCase(),
+      planta: this.planta,
+      tipo: this.tipo,
       estado: this.estado
     }).subscribe({
       next: () => {
@@ -55,8 +59,20 @@ export class EditarPlazaModal implements OnChanges {
       },
       error: (err: HttpErrorResponse) => {
         this.actualizando.set(false);
-        this.error.set(err.error?.detail || 'Error al actualizar la plaza');
+        this.error.set(this.extraerMensajeError(err, 'Error al actualizar la plaza'));
       }
     });
+  }
+
+  private extraerMensajeError(err: HttpErrorResponse, fallback: string): string {
+    if (typeof err.error === 'string') {
+      try {
+        const parsed = JSON.parse(err.error);
+        return parsed.detail || parsed.message || fallback;
+      } catch {
+        return err.error || fallback;
+      }
+    }
+    return err.error?.detail || err.error?.message || fallback;
   }
 }

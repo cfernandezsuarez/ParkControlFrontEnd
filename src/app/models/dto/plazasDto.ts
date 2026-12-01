@@ -36,11 +36,12 @@ export interface PlazasOcupacionDTO {
 }
 
 export interface CrearPlazaRequest {
-  numero: string;
+  planta: number;
   tipo: TipoPlaza;
 }
 
 export interface ActualizarPlazaRequest {
-  numero: string;
+  planta: number;
+  tipo: TipoPlaza;
   estado: EstadoPlaza;
 }

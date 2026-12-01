@@ -20,15 +20,15 @@ export class PlazaService {
       const params = new HttpParams()
         .set('page', page.toString())
         .set('size', size.toString())
-      return this.http.get<Page<Plazas>>(`${this.apiUrl}/plazas`, { params })
+      return this.http.get<Page<Plazas>>(`${this.apiUrl}/plazas/admin`, { params })
     }
 
-    crearPlaza(datos: CrearPlazaRequest): Observable<string> {
-      return this.http.post(`${this.apiUrl}/plazas`, datos, { responseType: 'text' });
+    crearPlaza(datos: CrearPlazaRequest): Observable<void> {
+      return this.http.post<void>(`${this.apiUrl}/plazas`, datos);
     }
 
-    actualizarPlaza(id: number, datos: ActualizarPlazaRequest): Observable<Plazas> {
-      return this.http.patch<Plazas>(`${this.apiUrl}/plazas/${id}`, datos);
+    actualizarPlaza(id: number, datos: ActualizarPlazaRequest): Observable<string> {
+      return this.http.patch(`${this.apiUrl}/plazas/${id}`, datos, { responseType: 'text' });
     }
 
     eliminarPlaza(id: number): Observable<string> {

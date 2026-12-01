@@ -2,21 +2,25 @@
   <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col">
 
     <div class="p-6 border-b border-gray-100">
-      <h2 class="text-xl font-bold text-gray-800">Editar Plaza</h2>
+      <h2 class="text-xl font-bold text-gray-800">Editar Plaza #{{ plaza.numero }}</h2>
     </div>
 
     <form (ngSubmit)="guardar()" class="p-6 flex flex-col gap-4">
 
       <div class="flex flex-col gap-1">
-        <label class="text-xs font-bold text-gray-600 uppercase">Tipo de plaza (no editable)</label>
-        <input type="text" [value]="plaza.tipo" disabled
-               class="border border-gray-200 rounded-lg p-2 bg-gray-100 text-gray-500 cursor-not-allowed uppercase">
+        <label class="text-xs font-bold text-gray-600 uppercase">Planta *</label>
+        <input type="number" name="planta" [(ngModel)]="planta" required
+               class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
       </div>
 
       <div class="flex flex-col gap-1">
-        <label class="text-xs font-bold text-gray-600 uppercase">Número de plaza *</label>
-        <input type="text" name="numero" [(ngModel)]="numero" required
-               class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400 uppercase">
+        <label class="text-xs font-bold text-gray-600 uppercase">Tipo de plaza *</label>
+        <select name="tipo" [(ngModel)]="tipo" required
+                class="border border-gray-200 rounded-lg p-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+          @for (t of tiposPlaza; track t) {
+            <option [ngValue]="t">{{ t }}</option>
+          }
+        </select>
       </div>
 
       <div class="flex flex-col gap-1">
