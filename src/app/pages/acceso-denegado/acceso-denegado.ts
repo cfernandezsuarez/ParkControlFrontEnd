@@ -1,9 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/authService';
+import { LucideShieldAlert, LucideArrowLeft, LucideLogIn } from '@lucide/angular';
 
 @Component({
-  imports: [],
   selector: 'app-acceso-denegado',
-  styleUrl: './acceso-denegado.css',
+  standalone: true,
+  imports: [RouterLink, LucideShieldAlert, LucideArrowLeft, LucideLogIn],
   templateUrl: './acceso-denegado.html',
+  styleUrl: './acceso-denegado.css'
 })
-export class AccesoDenegado {}
+
+export class AccesoDenegado {
+  protected auth = inject(AuthService);
+}

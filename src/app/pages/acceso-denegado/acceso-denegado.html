@@ -1,1 +1,44 @@
-<p>acceso-denegado works!</p>
+<section class="w-full h-full flex items-center justify-center bg-brand-gray-50 p-10">
+  <div class="flex flex-col items-center text-center gap-6 p-10 bg-white rounded-3xl shadow-sm border border-gray-100 max-w-lg w-full">
+
+    <div class="w-20 h-20 rounded-full bg-red-100 flex items-center justify-center">
+      <svg lucideShieldAlert class="size-10 text-red-600"></svg>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <h1 class="text-3xl font-extrabold text-brand-blue-500">Acceso denegado</h1>
+      <p class="text-gray-500 text-sm leading-relaxed">
+        Lo sentimos, pero no tienes los permisos necesarios para acceder a esta sección.
+        Si crees que es un error, contacta con el administrador del sistema.
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3 w-full mt-2">
+
+      @if (auth.autenticado()) {
+        <a
+          routerLink="/"
+          class="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-brand-blue-300 text-white font-bold rounded-lg hover:bg-brand-blue-400 transition-colors cursor-pointer"
+        >
+          <svg lucideArrowLeft class="size-4"></svg>
+          Volver al inicio
+        </a>
+        <button
+          (click)="auth.logout()"
+          class="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-gray-100 text-gray-700 font-bold rounded-lg hover:bg-gray-200 transition-colors cursor-pointer"
+        >
+          Cerrar sesión
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          class="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-brand-blue-300 text-white font-bold rounded-lg hover:bg-brand-blue-400 transition-colors cursor-pointer"
+        >
+          <svg lucideLogIn class="size-4"></svg>
+          Iniciar sesión
+        </a>
+      }
+
+    </div>
+  </div>
+</section>
