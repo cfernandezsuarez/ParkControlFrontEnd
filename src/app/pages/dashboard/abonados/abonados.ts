@@ -35,95 +35,110 @@ export class Abonados implements OnInit {
   abonadoAEliminar = signal<AbonadoDTO | null>(null);
 
   ngOnInit() {
-    this.cargarAbonados();
+    this.cargarAbonados()
   }
 
   cargarAbonados() {
-    this.cargando.set(true);
-    this.error.set(null);
+    this.cargando.set(true)
+    this.error.set(null)
 
+    // Obtener los abonados paginados
     this.abonadoService.getAbonados(this.page(), this.size).subscribe({
       next: (p) => {
-        this.abonados.set(p.content);
-        this.totalElements.set(p.totalElements);
-        this.totalPages.set(p.totalPages);
-        this.cargando.set(false);
+        this.abonados.set(p.content)
+        this.totalElements.set(p.totalElements)
+        this.totalPages.set(p.totalPages)
+        this.cargando.set(false)
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(err.error?.detail || 'Error al cargar los abonados');
-        this.cargando.set(false);
+        this.error.set(err.error?.detail || 'Error al cargar los abonados')
+        this.cargando.set(false)
       }
-    });
+    })
   }
 
+  // Ir a la pagina anterior de paginación
   anteriorPagina() {
     if (this.page() > 0) {
-      this.page.set(this.page() - 1);
-      this.cargarAbonados();
+      this.page.set(this.page() - 1)
+      this.cargarAbonados()
     }
   }
 
+  // Ir a la pagina siguiente de paginación
   siguientePagina() {
     if (this.page() < this.totalPages() - 1) {
-      this.page.set(this.page() + 1);
-      this.cargarAbonados();
+      this.page.set(this.page() + 1)
+      this.cargarAbonados()
     }
   }
 
+  // Abrir modal de crear abonados
   abrirModal() {
     this.mostrarModal.set(true);
-    this.error.set(null);
-    this.exito.set(null);
+    this.error.set(null)
+    this.exito.set(null)
   }
 
+  // Cerrar modal de crear abonados
   cerrarModal() {
-    this.mostrarModal.set(false);
+    this.mostrarModal.set(false)
   }
 
+  // Cuando un abonado se crea, se vuelve a recargar los abonados
   onAbonadoCreado() {
-    this.exito.set('Abonado creado correctamente');
-    this.cargarAbonados();
+    this.exito.set('Abonado creado correctamente')
+    this.cargarAbonados()
   }
 
+  // Comprobar si el abonado esta vigente
   estaVigente(abonado: AbonadoDTO): boolean {
-    return new Date(abonado.fechaFin) > new Date();
+    return new Date(abonado.fechaFin) > new Date()
   }
 
+  // Abrir modal de editar
   abrirModalEditar(abonado: AbonadoDTO) {
-    this.abonadoAEditar.set(abonado);
+    this.abonadoAEditar.set(abonado)
   }
 
+  // Cerrar modal de editar
   cerrarModalEditar() {
-    this.abonadoAEditar.set(null);
+    this.abonadoAEditar.set(null)
   }
 
+  // Actualizar los abonados cuando se edita un abonado
   onAbonadoActualizado() {
-    this.exito.set('Abonado actualizado correctamente');
-    this.cargarAbonados();
+    this.exito.set('Abonado actualizado correctamente')
+    this.cargarAbonados()
   }
 
+  // Abrir modal eliminar
   abrirModalEliminar(abonado: AbonadoDTO) {
-    this.abonadoAEliminar.set(abonado);
+    this.abonadoAEliminar.set(abonado)
   }
 
+  // Cerrar modal eliminar
   cerrarModalEliminar() {
-    this.abonadoAEliminar.set(null);
+    this.abonadoAEliminar.set(null)
   }
 
+  // Confirmar eliminar
   confirmarEliminar() {
-    const abonado = this.abonadoAEliminar();
+
+    const abonado = this.abonadoAEliminar()
     if (!abonado) return;
 
+    // Mandar peticion de eliminar abonado por id
     this.abonadoService.eliminarAbonado(abonado.id).subscribe({
       next: () => {
-        this.exito.set('Abonado eliminado correctamente');
-        this.abonadoAEliminar.set(null);
-        this.cargarAbonados();
+        this.exito.set('Abonado eliminado correctamente')
+        this.abonadoAEliminar.set(null)
+        this.cargarAbonados()
       },
       error: (err: HttpErrorResponse) => {
-        this.error.set(err.error?.detail || 'Error al eliminar el abonado');
-        this.abonadoAEliminar.set(null);
+        this.error.set(err.error?.detail || 'Error al eliminar el abonado')
+        this.abonadoAEliminar.set(null)
       }
-    });
+    })
   }
 }

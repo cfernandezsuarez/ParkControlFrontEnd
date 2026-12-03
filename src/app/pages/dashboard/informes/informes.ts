@@ -28,46 +28,51 @@ export class Informes implements OnInit {
   errorOcupacion = signal<string | null>(null);
 
   ngOnInit() {
-    this.cargarRecaudacion();
-    this.cargarOcupacion();
+    this.cargarRecaudacion()
+    this.cargarOcupacion()
   }
 
+  // Cargar la recaudacion por dias
   cargarRecaudacion() {
+
     if (!this.desde || !this.hasta) {
-      this.errorRecaudacion.set('Debes indicar las fechas de inicio y fin');
+      this.errorRecaudacion.set('Debes indicar las fechas de inicio y fin')
       return;
     }
 
-    this.cargandoRecaudacion.set(true);
-    this.errorRecaudacion.set(null);
+    this.cargandoRecaudacion.set(true)
+    this.errorRecaudacion.set(null)
 
+    // Obtener la recaudacion de dos fechas
     this.informeService.getRecaudacion(this.desde, this.hasta).subscribe({
       next: (data) => {
-        this.recaudacion.set(data);
-        const total = data.reduce((sum, r) => sum + r.importeTotal, 0);
-        this.totalRecaudado.set(total);
-        this.cargandoRecaudacion.set(false);
+        this.recaudacion.set(data)
+        const total = data.reduce((sum, r) => sum + r.importeTotal, 0)
+        this.totalRecaudado.set(total)
+        this.cargandoRecaudacion.set(false)
       },
-      error: (err) => {
-        this.cargandoRecaudacion.set(false);
-        this.errorRecaudacion.set(err.error?.detail || 'Error al cargar la recaudación');
+      error: (err: HttpErrorResponse) => {
+        this.cargandoRecaudacion.set(false)
+        this.errorRecaudacion.set(err.error?.detail || 'Error al cargar la recaudación')
       }
-    });
+    })
   }
 
+  // Cargar la ocupación por planta
   cargarOcupacion() {
-    this.cargandoOcupacion.set(true);
-    this.errorOcupacion.set(null);
+
+    this.cargandoOcupacion.set(true)
+    this.errorOcupacion.set(null)
 
     this.informeService.getOcupacion().subscribe({
       next: (data) => {
-        this.ocupacion.set(data);
-        this.cargandoOcupacion.set(false);
+        this.ocupacion.set(data)
+        this.cargandoOcupacion.set(false)
       },
       error: (err) => {
-        this.cargandoOcupacion.set(false);
-        this.errorOcupacion.set(err.message || 'Error al cargar la ocupación');
+        this.cargandoOcupacion.set(false)
+        this.errorOcupacion.set(err.message || 'Error al cargar la ocupación')
       }
-    });
+    })
   }
 }

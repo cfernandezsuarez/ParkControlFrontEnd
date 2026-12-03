@@ -36,56 +36,63 @@ export class Tickets implements OnInit {
     this.cargarTickets();
   }
 
+  // Cargar los tickets
   cargarTickets() {
     this.cargando.set(true);
     this.error.set(null);
 
+    // Obtener los filtros
     const filtros = {
       estado: this.filtroEstado() || undefined,
       matricula: this.filtroMatricula() || undefined,
       precioMin: this.filtroPrecioMin() || undefined,
       precioMax: this.filtroPrecioMax() || undefined
-    };
+    }
 
+    // Obtener los tickets enviando la pagina, numero de tickets por pagina y sus filtros
     this.ticketService.getTickets(this.page(), this.size, filtros).subscribe({
       next: (p) => {
-        this.tickets.set(p.content);
-        this.totalElements.set(p.totalElements);
-        this.totalPages.set(p.totalPages);
-        this.cargando.set(false);
+        this.tickets.set(p.content)
+        this.totalElements.set(p.totalElements)
+        this.totalPages.set(p.totalPages)
+        this.cargando.set(false)
       },
       error: (err) => {
-        this.error.set(err.message);
-        this.cargando.set(false);
+        this.error.set(err.message)
+        this.cargando.set(false)
       }
-    });
+    })
   }
 
+  // Aplicar filtros
   aplicarFiltros() {
-    this.page.set(0);
-    this.cargarTickets();
+    this.page.set(0)
+    this.cargarTickets()
   }
 
+  // Limpiar todos los filtros
   limpiarFiltros() {
-    this.filtroEstado.set(null);
-    this.filtroMatricula.set('');
-    this.filtroPrecioMin.set(null);
-    this.filtroPrecioMax.set(null);
-    this.page.set(0);
-    this.cargarTickets();
+    this.filtroEstado.set(null)
+    this.filtroMatricula.set('')
+    this.filtroPrecioMin.set(null)
+    this.filtroPrecioMax.set(null)
+    this.page.set(0)
+    this.cargarTickets()
   }
 
+  // Ir a la pagina anterior
   anteriorPagina() {
     if (this.page() > 0) {
-      this.page.set(this.page() - 1);
-      this.cargarTickets();
+      this.page.set(this.page() - 1)
+      this.cargarTickets()
     }
   }
 
+  // Ir a la pagina siguiente
   siguientePagina() {
     if (this.page() < this.totalPages() - 1) {
-      this.page.set(this.page() + 1);
-      this.cargarTickets();
+      this.page.set(this.page() + 1)
+      this.cargarTickets()
     }
   }
 }

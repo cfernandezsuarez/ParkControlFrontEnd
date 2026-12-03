@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Tarifa } from '../models/tarifa';
-import { ActualizarTarifaDTO } from '../models/dto/tarifaDto';
+import {ActualizarTarifaDTO, CrearNuevaTarifaDTO} from '../models/dto/tarifaDto';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +21,10 @@ export class TarifaService {
 
   getTarifasTotal() :Observable<Tarifa[]> {
     return this.http.get<Tarifa[]>(`${this.apiUrl}/tarifas/total`);
+  }
+
+  crearTarifa(datos: CrearNuevaTarifaDTO): Observable<string> {
+    return this.http.post(`${this.apiUrl}/tarifas`, datos, { responseType: 'text' })
   }
 
   eliminarTarifa(id: number): Observable<string> {

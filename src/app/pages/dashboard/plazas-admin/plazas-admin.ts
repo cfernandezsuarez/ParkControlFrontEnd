@@ -44,6 +44,7 @@ export class PlazasAdmin implements OnInit {
     this.cargarPlazas()
   }
 
+  // Cargar la plazas
   cargarPlazas() {
     this.cargando.set(true)
     this.error.set(null)
@@ -59,9 +60,10 @@ export class PlazasAdmin implements OnInit {
         this.error.set(err.error?.detail || 'Error al cargar las plazas')
         this.cargando.set(false)
       }
-    });
+    })
   }
 
+  // Ir a la pagina anterior
   anteriorPagina() {
     if (this.page() > 0) {
       this.page.set(this.page() - 1)
@@ -71,6 +73,7 @@ export class PlazasAdmin implements OnInit {
     }
   }
 
+  // Ir a la pagina siguiente
   siguientePagina() {
     if (this.page() < this.totalPages() - 1) {
       this.page.set(this.page() + 1)
@@ -80,47 +83,57 @@ export class PlazasAdmin implements OnInit {
     }
   }
 
+  // Abrir modal de crear una nueva plaza
   abrirModal() {
     this.mostrarModal.set(true)
     this.error.set(null)
     this.exito.set(null)
   }
 
+  // Cerrar modal de crear una nueva plaza
   cerrarModal() {
     this.mostrarModal.set(false)
   }
 
+  // Recargar las plazas al crear
   onPlazaCreada() {
     this.exito.set('Plaza creada correctamente')
     this.cargarPlazas()
   }
 
+  // Abrir modal de editar una plaza por clase plaza
   abrirModalEditar(plaza: Plazas) {
     this.plazaAEditar.set(plaza)
     this.error.set(null)
     this.exito.set(null)
   }
 
+  // Cerrar modal de editar una plaza
   cerrarModalEditar() {
     this.plazaAEditar.set(null)
   }
 
+  // Recargar las plazas al actualizar
   onPlazaActualizada() {
     this.exito.set('Plaza actualizada correctamente')
     this.cargarPlazas()
   }
 
+  // Abrir modal de eliminar plaza por clase plaza
   abrirModalEliminar(plaza: Plazas) {
     this.plazaAEliminar.set(plaza)
     this.error.set(null)
     this.exito.set(null)
   }
 
+  // Cerrar modal de eliminar plaza
   cerrarModalEliminar() {
     this.plazaAEliminar.set(null)
   }
 
+  // Confirmar modal de eliminar plaza
   confirmarEliminar() {
+
     const plaza = this.plazaAEliminar()
     if (!plaza) return
 

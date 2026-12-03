@@ -9,6 +9,7 @@ import {DatePipe} from '@angular/common';
   styleUrl: './tarifa-dashboard.css',
   templateUrl: './tarifa-dashboard.html',
 })
+
 export class TarifaDashboard implements OnInit {
 
   tarifaService = inject(TarifaService);
@@ -22,6 +23,7 @@ export class TarifaDashboard implements OnInit {
     this.cargando.set(true);
     this.error.set(null);
 
+    // Obtener la tarifa vigentes
     this.tarifaService.getTarifaVigente().subscribe({
       next: (data) => {
         this.cargando.set(false)
@@ -33,5 +35,4 @@ export class TarifaDashboard implements OnInit {
       }
     })
   }
-
 }

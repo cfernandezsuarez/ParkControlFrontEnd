@@ -2,11 +2,9 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { LucideCheck, LucideTicket } from '@lucide/angular';
 import { TipoPlaza } from '../../../models/enums';
 import { FormsModule } from '@angular/forms';
-import { Tarifa } from '../../../models/tarifa';
 import { TicketService } from '../../../services/ticketService';
-import { TarifaService } from '../../../services/tarifaService';
-import {TicketEntradaRequest} from '../../../models/dto/ticketDto';
-import {HttpErrorResponse} from '@angular/common/http';
+import { TicketEntradaRequest } from '../../../models/dto/ticketDto';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [LucideCheck, LucideTicket, FormsModule],
@@ -14,10 +12,10 @@ import {HttpErrorResponse} from '@angular/common/http';
   styleUrl: './entrada.css',
   templateUrl: './entrada.html',
 })
+
 export class Entrada implements OnInit {
 
   private ticketService = inject(TicketService);
-  private tarifaService = inject(TarifaService);
 
   matricula = signal<string>('');
   tipoPlazaSeleccionada = signal<string>('');
@@ -27,6 +25,7 @@ export class Entrada implements OnInit {
 
   ngOnInit() {}
 
+  // Evaluar si se envia una matricula vacia
   registrarEntrada() {
     if (!this.matricula().trim()) {
       this.error.set('La matrícula es obligatoria');
@@ -38,22 +37,22 @@ export class Entrada implements OnInit {
     const request: TicketEntradaRequest = {
       matricula: this.matricula(),
       tipoPlaza
-    };
+    }
 
-    this.cargando.set(true);
-    this.error.set(null);
+    this.cargando.set(true)
+    this.error.set(null)
 
+    // Registrar una nueva entrada
     this.ticketService.registrarEntrada(request).subscribe({
       next: (mensaje) => {
-        this.cargando.set(false);
-        this.matricula.set('');
-        this.tipoPlazaSeleccionada.set('');
+        this.cargando.set(false)
+        this.matricula.set('')
+        this.tipoPlazaSeleccionada.set('')
       },
       error: (err: HttpErrorResponse) => {
-        this.cargando.set(false);
-        this.error.set(err.error?.detail || 'Error al registrar la entrada');
+        this.cargando.set(false)
+        this.error.set(err.error?.detail || 'Error al registrar la entrada')
       }
-    });
+    })
   }
-
 }

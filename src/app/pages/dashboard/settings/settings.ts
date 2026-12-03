@@ -35,11 +35,15 @@ export class Settings implements OnInit {
     this.nombre = this.auth.usuario()?.nombre ?? '';
   }
 
+  // Actualizar nombre de usuario
   actualizarNombre() {
+
     this.errorNombre.set(null)
     this.exitoNombre.set(null)
 
     const nombreLimpio = this.nombre.trim()
+
+    // Controlar los caracteres del nuevo nombre
     if (nombreLimpio.length < 2) {
       this.errorNombre.set('El nombre debe tener al menos 2 caracteres.')
       return;
@@ -47,8 +51,10 @@ export class Settings implements OnInit {
 
     this.guardandoNombre.set(true)
 
+    // Actualizar el perfil al nuevo nombre
     this.usuarioService.actualizarPerfil({ nombre: nombreLimpio }).subscribe({
       next: (res) => {
+        // Actualizar el token con el nuevo nombre de usuario
         this.auth.actualizarToken(res.token)
         this.guardandoNombre.set(false)
         this.exitoNombre.set('Nombre actualizado correctamente.')
@@ -60,21 +66,25 @@ export class Settings implements OnInit {
     })
   }
 
+  // Actualizar la contraseña
   actualizarPassword() {
 
     this.errorPassword.set(null)
     this.exitoPassword.set(null)
 
+    // Comprobar que ninguno de los campos sean vacios
     if (!this.nuevaPassword || !this.confirmarPassword) {
       this.errorPassword.set('Debes completar ambos campos de contraseña.')
       return;
     }
 
+    // Comprobar la longitud de la contraseña que sea como mínimo 6 caracteres
     if (this.nuevaPassword.length < 6) {
       this.errorPassword.set('La contraseña debe tener al menos 6 caracteres.')
       return;
     }
 
+    // Comprobar que la contraseña y confirmar contraseña coincidan
     if (this.nuevaPassword !== this.confirmarPassword) {
       this.errorPassword.set('Las contraseñas no coinciden.')
       return;
@@ -82,8 +92,10 @@ export class Settings implements OnInit {
 
     this.guardandoPassword.set(true);
 
+    // Actualizar el usuario a la nueva contraseña
     this.usuarioService.actualizarPerfil({ password: this.nuevaPassword }).subscribe({
       next: (res) => {
+        // Volver a genera el token con la nueva contraseña
         this.auth.actualizarToken(res.token)
         this.guardandoPassword.set(false)
         this.nuevaPassword = ''

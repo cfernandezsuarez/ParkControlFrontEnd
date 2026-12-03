@@ -52,9 +52,11 @@ export class Inicio implements OnInit {
   terceraPlantaBloqueadas = computed(() => this.plazasOcupacion()?.planta?.tercera?.bloqueadas ?? 0);
 
   ngOnInit() {
-    this.cargando.set(true);
-    this.error.set(null);
 
+    this.cargando.set(true)
+    this.error.set(null)
+
+    // Insertar valores en conjunto
     forkJoin({
       plazasOcupacion: this.plazaService.getPlazasOcupacion(),
       bloqueadas: this.plazaService.getPlazasBloqueadas(),
@@ -64,19 +66,19 @@ export class Inicio implements OnInit {
       plantaMenos2Max: this.plazaService.getPlazasTotalesPorPlanta(-2),
     }).subscribe({
       next: (datos) => {
-        this.plazas.set(datos.plazasOcupacion.total?.ocupadas ?? 0);
-        this.plazasBloqueadas.set(datos.bloqueadas);
-        this.plazasMax.set(datos.totales);
-        this.plazasOcupacion.set(datos.plazasOcupacion);
-        this.primeraPlantaMax.set(datos.plantaCeroMax);
-        this.segundaPlantaMax.set(datos.plantaMenos1Max);
-        this.terceraPlantaMax.set(datos.plantaMenos2Max);
-        this.cargando.set(false);
+        this.plazas.set(datos.plazasOcupacion.total?.ocupadas ?? 0)
+        this.plazasBloqueadas.set(datos.bloqueadas)
+        this.plazasMax.set(datos.totales)
+        this.plazasOcupacion.set(datos.plazasOcupacion)
+        this.primeraPlantaMax.set(datos.plantaCeroMax)
+        this.segundaPlantaMax.set(datos.plantaMenos1Max)
+        this.terceraPlantaMax.set(datos.plantaMenos2Max)
+        this.cargando.set(false)
       },
       error: () => {
-        this.cargando.set(false);
-        this.error.set('Error al cargar los datos de plazas');
+        this.cargando.set(false)
+        this.error.set('Error al cargar los datos de plazas')
       },
-    });
+    })
   }
 }

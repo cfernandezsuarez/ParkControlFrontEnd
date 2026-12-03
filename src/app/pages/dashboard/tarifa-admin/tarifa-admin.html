@@ -1,8 +1,16 @@
 <section class="w-full h-full flex flex-col gap-5">
 
-  <div class="flex flex-col">
-    <span class="text-brand-blue-300 text-sm font-bold">ADMIN / PARKCONTROL</span>
-    <h1 class="text-3xl font-bold">Lista de Tarifas</h1>
+  <div class="flex justify-between items-center">
+    <div class="flex flex-col">
+      <span class="text-brand-blue-300 text-sm font-bold">ADMIN / PARKCONTROL</span>
+      <h1 class="text-3xl font-bold">Lista de Tarifas</h1>
+    </div>
+    <button
+      (click)="abrirModalCrear()"
+      class="px-4 py-2 cursor-pointer bg-brand-blue-300 text-white font-bold rounded-lg hover:bg-brand-blue-400 transition-colors"
+    >
+      Nueva Tarifa
+    </button>
   </div>
 
   @if (cargando()) {
@@ -80,6 +88,13 @@
       }
 
     </div>
+  }
+
+  @if (tarifaACrear()) {
+    <app-registro-tarifa
+      (cerrar)="cerrarModalCrear()"
+      (tarifaCreada)="onTarifaCreada()"
+    />
   }
 
   @if (tarifaAEditar()) {

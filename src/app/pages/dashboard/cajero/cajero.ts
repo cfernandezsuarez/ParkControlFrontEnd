@@ -27,9 +27,10 @@ export class Cajero implements OnDestroy {
   private intervaloId: any = null;
 
   ngOnDestroy() {
-    this.detenerIntervalo();
+    this.detenerIntervalo()
   }
 
+  // Consultar importe
   consultarImporte() {
     if (!this.matricula.trim()) {
       this.error.set('La matrícula es obligatoria')
@@ -43,6 +44,7 @@ export class Cajero implements OnDestroy {
     this.importe.set(null)
     this.exito.set(null)
 
+    // Obtener importe de una matricula
     this.ticketService.getImporte(this.matricula).subscribe({
       next: (data) => {
         this.importe.set(data)
@@ -56,6 +58,7 @@ export class Cajero implements OnDestroy {
     })
   }
 
+  // Cobrar los minutos del ticket
   cobrar() {
     const ticket = this.importe()
     if (!ticket || this.cobrando()) return;
@@ -81,9 +84,11 @@ export class Cajero implements OnDestroy {
     })
   }
 
+  // Iniciar intervalo para recargar el importe
   private iniciarIntervalo() {
     const matriculaActual = this.matricula
     this.intervaloId = setInterval(() => {
+      // Obtener el importe de la matricula actual y actualizarlo
       this.ticketService.getImporte(matriculaActual).subscribe({
         next: (data) => {
           this.importe.set(data)
@@ -95,6 +100,7 @@ export class Cajero implements OnDestroy {
     }, 10000)
   }
 
+  // Detener el intervalo
   private detenerIntervalo() {
     if (this.intervaloId !== null) {
       clearInterval(this.intervaloId)

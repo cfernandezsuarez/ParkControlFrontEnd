@@ -9,6 +9,7 @@ import { EstadoPlaza, TipoPlaza } from '../../../models/enums';
   styleUrl: './plazas.css',
   templateUrl: './plazas.html',
 })
+
 export class Plazas implements OnInit {
 
   private plazaService = inject(PlazaService);
@@ -36,11 +37,16 @@ export class Plazas implements OnInit {
     return vista;
   }
 
+  // Funcion para bloquear o desbloquear la plaza por id
   bloquearDesbloquear(id: number) {
+
     const plaza = this.plazasDeLaPlanta().find(p => p.id === id);
-    if (!plaza || plaza.estado === EstadoPlaza.OCUPADA) return
+    if (!plaza || plaza.estado === EstadoPlaza.OCUPADA) return;
+
+    // Llamar al servicio para cambiar el estado de la plaza
     this.plazaService.cambiarEstadoPlaza(id).subscribe({
       next: () => {
+        // Hacer un patch logico para actualizar el nuevo estado de la plaza
         this.plazasDeLaPlanta.update((plazas) =>
           plazas.map((p) => {
             if (p.id === id) {
@@ -51,14 +57,15 @@ export class Plazas implements OnInit {
             }
             return p
           })
-        );
+        )
       },
       error: () => {
-        this.error.set('Error al cambiar el estado de la plaza');
+        this.error.set('Error al cambiar el estado de la plaza')
       }
-    });
+    })
   }
 
+  // Cargar las plazas por planta que se pase como parametro
   private cargarPlazasDePlanta(planta: number) {
     this.cargando.set(true);
     this.plazaService.getPlazasPorPlanta(planta).subscribe({
