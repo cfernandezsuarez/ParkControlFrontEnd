@@ -14,10 +14,12 @@ export class Dashboard {
 
   menuAbierto = signal<boolean>(false);
 
+  // Abrir o cerrar el menú segun estado
   toggleMenu() {
     this.menuAbierto.update(v => !v);
   }
 
+  // Cerrar el menú
   cerrarMenu() {
     this.menuAbierto.set(false);
   }

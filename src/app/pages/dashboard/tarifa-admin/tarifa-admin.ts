@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TarifaService } from '../../../services/tarifaService';
 import { Tarifa } from '../../../models/tarifa';
-import { DatePipe } from '@angular/common';
+import {DatePipe, DecimalPipe} from '@angular/common';
 import { LucidePenLine, LucideTrash } from '@lucide/angular';
 import { ConfirmModal } from '../../../components/confirm-modal/confirm-modal';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -9,7 +9,7 @@ import { EditarTarifaModal } from '../../../components/editar-tarifa-modal/edita
 import {RegistroTarifa} from '../../../components/registro-tarifa/registro-tarifa';
 
 @Component({
-  imports: [DatePipe, LucidePenLine, LucideTrash, ConfirmModal, EditarTarifaModal, RegistroTarifa],
+  imports: [DatePipe, LucidePenLine, LucideTrash, ConfirmModal, EditarTarifaModal, RegistroTarifa, DecimalPipe],
   selector: 'app-tarifa-admin',
   styleUrl: './tarifa-admin.css',
   templateUrl: './tarifa-admin.html',

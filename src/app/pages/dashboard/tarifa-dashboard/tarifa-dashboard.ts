@@ -1,10 +1,10 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {TarifaService} from '../../../services/tarifaService';
 import { Tarifa } from '../../../models/tarifa';
-import {DatePipe} from '@angular/common';
+import {DatePipe, DecimalPipe} from '@angular/common';
 
 @Component({
-  imports: [DatePipe],
+  imports: [DatePipe, DecimalPipe],
   selector: 'app-tarifa-dashboard',
   styleUrl: './tarifa-dashboard.css',
   templateUrl: './tarifa-dashboard.html',

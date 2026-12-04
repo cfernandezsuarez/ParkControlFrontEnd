@@ -23,9 +23,10 @@
             @if (tarifa()!.topeMaximo >= 1440) {
               Día
             } @else if (tarifa()!.topeMaximo >= 60) {
-              {{ tarifa()!.topeMaximo / 60 }} {{ tarifa()!.topeMaximo / 60 > 1 ? 'Horas' : 'Hora' }}
+              {{ (tarifa()!.topeMaximo / 60) | number:'1.0-2' }}
+              {{ (tarifa()!.topeMaximo / 60) > 1 ? 'Horas' : 'Hora' }}
             } @else {
-              {{ tarifa()!.topeMaximo }} min
+              {{ tarifa()!.topeMaximo | number:'1.0-2' }} min
             }
           </span>
         </div>

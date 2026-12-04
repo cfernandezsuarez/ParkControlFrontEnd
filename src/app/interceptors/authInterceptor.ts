@@ -17,7 +17,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       if (err.status === 401) {
         auth.logout()
       }
-      return throwError(() => err);
+      return throwError(() => err)
     })
-  );
+  )
 }

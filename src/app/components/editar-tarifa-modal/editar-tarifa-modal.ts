@@ -37,7 +37,7 @@ export class EditarTarifaModal implements OnChanges {
   }
 
   guardar() {
-    if (!this.nombre || !this.topeMaximo || !this.fecha || !this.minCortesia || !this.precio) {
+    if (!this.nombre || !this.topeMaximo || !this.fecha || !this.precio) {
       this.error.set('Todos los campos son obligatorios')
       return;
     }

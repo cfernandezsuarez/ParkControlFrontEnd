@@ -28,13 +28,15 @@ export class RegistroTarifa {
   error = signal<string | null>(null);
 
   crear() {
-    if (!this.nombre || !this.topeMaximo || !this.fecha || !this.minCortesia || !this.precio) {
-      this.error.set('Todos los campos son obligatorios');
+    if (!this.nombre || !this.topeMaximo || !this.fecha || !this.precio) {
+      this.error.set('Todos los campos son obligatorios')
       return;
     }
 
-    this.creando.set(true);
-    this.error.set(null);
+    this.minCortesia = !this.minCortesia ? 0 : this.minCortesia
+
+    this.creando.set(true)
+    this.error.set(null)
 
     const request: CrearNuevaTarifaDTO = {
       nombre: this.nombre,
