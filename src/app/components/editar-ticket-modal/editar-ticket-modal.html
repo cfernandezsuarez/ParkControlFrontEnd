@@ -1,0 +1,86 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
+  <div class="bg-white rounded-2xl shadow-xl w-full sm:max-w-10/12 md:max-w-6/12 overflow-hidden flex flex-col">
+
+    <div class="p-6 border-b border-gray-100">
+      <h2 class="text-xl font-bold text-gray-800">Editar Ticket</h2>
+      <p class="text-sm text-gray-500 mt-1">Modifica los datos del ticket y guarda los cambios.</p>
+    </div>
+
+    <form (ngSubmit)="guardar()" class="p-6 flex flex-col gap-4">
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-600 uppercase">Matrícula *</label>
+        <input type="text" name="matricula" [(ngModel)]="matricula" required
+               class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400 uppercase">
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Minutos totales *</label>
+          <input type="number" name="minutosTotales" [(ngModel)]="minutosTotales" required
+                 class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+        </div>
+
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Estado *</label>
+          <select name="estado" [(ngModel)]="estado" required
+                  class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+            <option [ngValue]="EstadoTicket.ABIERTO">Abierto</option>
+            <option [ngValue]="EstadoTicket.CERRADO">Cerrado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Importe (€) *</label>
+          <input type="number" step="0.01" name="importe" [(ngModel)]="importe" required
+                 class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+        </div>
+
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Descuento (min)</label>
+          <input type="number" name="descuento" [(ngModel)]="descuento"
+                 class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-xs font-bold text-gray-600 uppercase">Importe descuento (€)</label>
+        <input type="number" step="0.01" name="importeDescuento" [(ngModel)]="importeDescuento"
+               class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Hora entrada *</label>
+          <input type="datetime-local" name="horaEntrada" [(ngModel)]="horaEntrada" required
+                 class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+        </div>
+
+        <div class="flex-1 flex flex-col gap-1">
+          <label class="text-xs font-bold text-gray-600 uppercase">Hora salida</label>
+          <input type="datetime-local" name="horaSalida" [(ngModel)]="horaSalida"
+                 class="border border-gray-200 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-brand-blue-400">
+        </div>
+      </div>
+
+      @if (error()) {
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-sm">
+          {{ error() }}
+        </div>
+      }
+
+      <div class="flex justify-end gap-3 mt-4">
+        <button type="button" (click)="cerrar.emit()"
+                class="px-4 py-2 cursor-pointer rounded-lg bg-gray-200 text-gray-700 font-bold hover:bg-gray-300 transition-colors">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="actualizando()"
+                class="px-4 py-2 cursor-pointer rounded-lg bg-brand-blue-300 text-white font-bold hover:bg-brand-blue-400 transition-colors disabled:opacity-50">
+          @if (actualizando()) { Guardando... } @else { Guardar Cambios }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -37,3 +37,14 @@ export interface TicketPagadoDTO {
   numeroPlaza: number;
   mensaje: string;
 }
+
+export interface ActualizarTicketDTO {
+  minutosTotales?: number;
+  estado?: EstadoTicket;
+  importe?: number;
+  descuento?: number;
+  importeDescuento?: number;
+  matricula?: string;
+  horaEntrada?: string;
+  horaSalida?: string | null;
+}
