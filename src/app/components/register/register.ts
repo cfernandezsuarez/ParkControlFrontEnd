@@ -42,7 +42,7 @@ export class Register {
     this.error.set(null)
     this.exito.set(null)
 
-    this.auth.register({ nombre: this.nombre, password: this.password }).subscribe({
+    this.auth.register({ nombre: this.nombre, password: this.password, confirmPassword: this.confirmPassword }).subscribe({
       next: () => {
         this.cargando.set(false)
         this.auth.login({ nombre: this.nombre, password: this.password }).subscribe({

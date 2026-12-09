@@ -12,6 +12,7 @@ export interface LoginResponse {
 export interface RegisterRequest {
   nombre: string;
   password: string;
+  confirmPassword: string;
 }
 
 export interface UsuarioSession {
