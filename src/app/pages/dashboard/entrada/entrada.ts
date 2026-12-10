@@ -22,6 +22,7 @@ export class Entrada implements OnInit {
 
   cargando = signal<boolean>(false);
   error = signal<string | null>(null);
+  exito = signal<string | null>(null);
 
   ngOnInit() {}
 
@@ -45,13 +46,18 @@ export class Entrada implements OnInit {
     // Registrar una nueva entrada
     this.ticketService.registrarEntrada(request).subscribe({
       next: (mensaje) => {
+        this.error.set(null)
         this.cargando.set(false)
         this.matricula.set('')
+        this.exito.set(mensaje)
         this.tipoPlazaSeleccionada.set('')
       },
       error: (err: HttpErrorResponse) => {
+        this.error.set(null)
+        this.exito.set(null)
         this.cargando.set(false)
-        this.error.set(err.error?.detail || 'Error al registrar la entrada')
+        let parse = JSON.parse(err.error)
+        this.error.set(parse.detail)
       }
     })
   }
