@@ -31,7 +31,7 @@ Aplicación web SPA desarrollada con **Angular 22** para la gestión integral de
 1. Clona el repositorio e instala las dependencias:
 
    ```bash
-   git clone https://github.com/cfernandezsuarez/ParkControlFrontEnd.git
+   git clone https://github.com/cfernandezsuarez/ParkControlFrontEnd
    cd ParkControlFrontEnd
    npm install
    ```
@@ -49,6 +49,14 @@ Aplicación web SPA desarrollada con **Angular 22** para la gestión integral de
 
    ```bash
    npm start
+   ```
+   
+En el servidor, inserta estas variables:
+
+   ```env
+   DB_PASSWORD=contraseña_de_la_base_de_datos;
+   DB_URL=url_de_la_base_de_datos;
+   DB_USER=usuario_de_la_base_de_datos;
    ```
 
 4. Abre `http://localhost:4200/` en el navegador.
@@ -76,24 +84,13 @@ Todos los servicios (`authService`, `plazaService`, `ticketService`, `tarifaServ
 
 Actualmente el proyecto **solo cuenta con `src/environments/environment.ts`** (apuntando a `http://localhost:8084`) y `angular.json` **no tiene configurado `fileReplacements`** para producción. Antes de desplegar, elige una de estas dos opciones:
 
-- **Opción A (directa):** edita `src/environments/environment.ts` con la URL pública de tu backend antes de compilar:
+- **Implementación backend:** 
 
   ```ts
   export const environment = {
-    apiUrl: 'https://api.tu-dominio.com',
+    apiUrl: 'http://localhost:8084',
     production: true,
   };
-  ```
-
-- **Opción B (recomendada, separando entornos):** crea `src/environments/environment.prod.ts` con la URL de producción y añade `fileReplacements` en `angular.json` dentro de `projects.ParkControl.architect.build.configurations.production`:
-
-  ```json
-  "fileReplacements": [
-    {
-      "replace": "src/environments/environment.ts",
-      "with": "src/environments/environment.prod.ts"
-    }
-  ]
   ```
 
 ### 2. HTTPS (Mixed Content)
@@ -104,7 +101,7 @@ Si despliegas el frontend bajo **HTTPS** (por ejemplo, en Netlify), la API confi
 
 Dado que el frontend se sirve como SPA estática desde su propio dominio, el servidor backend debe habilitar **CORS** permitiendo:
 
-- **Origen:** la URL pública donde despliegues el frontend (ej. `https://tu-sitio.netlify.app`).
+- **Origen:** la URL pública donde despliegues el frontend.
 - **Métodos:** `GET`, `POST`, `PATCH`, `DELETE`, `OPTIONS`.
 - **Cabeceras:** `Authorization`, `Content-Type` (el interceptor envía `Authorization: Bearer <token>` en las peticiones dirigidas a `environment.apiUrl`).
 
@@ -125,126 +122,6 @@ dist/ParkControl/browser/
 ```
 
 > **Nota sobre budgets:** En `angular.json` el presupuesto de advertencia inicial (`maximumWarning`) es `500kB` y el de error (`maximumError`) es `1MB`. Con el tamaño actual del bundle inicial (~631 kB), `ng build` mostrará una advertencia (*warning*), pero generará el build de producción sin errores.
-
----
-
-## Cómo desplegar el proyecto
-
-Al tratarse de una SPA Angular puramente cliente (sin SSR), puedes desplegar el contenido de `dist/ParkControl/browser/` en cualquier hosting estático o servidor web que redirija todas las rutas hacia `/index.html`.
-
-### Opción 1: Netlify (recomendada — ya preconfigurada)
-
-El proyecto ya incluye el archivo `netlify.toml` en la raíz:
-
-```toml
-[build]
-  command = "ng build"
-  publish = "dist/ParkControl/browser"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-```
-
-La regla `[[redirects]]` garantiza que las rutas internas de Angular (`/login`, `/precio`, `/dashboard/...`) funcionen correctamente al recargar la página o acceder directamente por URL.
-
-#### Despliegue automático desde GitHub
-
-1. Asegúrate de haber actualizado `apiUrl` para producción (ver sección anterior) y haz push a tu rama en GitHub.
-2. En [Netlify](https://app.netlify.com/), selecciona **Add new site > Import an existing project** y conecta el repositorio `ParkControlFrontEnd`.
-3. Netlify detectará automáticamente el comando `ng build` y el directorio `dist/ParkControl/browser` desde `netlify.toml`.
-4. En **Site configuration > Environment variables**, añade la variable `NODE_VERSION` con una versión compatible con Angular 22 (por ejemplo `24.21.0` o `22.22.3`) para evitar errores de versión de Node en la build.
-5. Lanza el despliegue (**Deploy site**).
-
-#### Despliegue manual con Netlify CLI
-
-```bash
-npm install
-npm run build
-npx netlify-cli login
-npx netlify-cli deploy --prod --dir=dist/ParkControl/browser
-```
-
----
-
-### Opción 2: Servidor web propio (Nginx)
-
-1. Compila el proyecto en producción:
-
-   ```bash
-   npm ci
-   npm run build
-   ```
-
-2. Copia el contenido de `dist/ParkControl/browser/` al directorio del servidor (por ejemplo, `/var/www/parkcontrol`).
-
-3. Configura Nginx con fallback hacia `/index.html` para soportar el enrutado SPA de Angular:
-
-   ```nginx
-   server {
-       listen 80;
-       server_name tu-dominio.com;
-
-       root /var/www/parkcontrol;
-       index index.html;
-
-       location / {
-           try_files $uri $uri/ /index.html;
-       }
-
-       # Caché larga para archivos estáticos con hash generado por Angular
-       location ~* \.(?:js|css|png|jpg|jpeg|svg|ico)$ {
-           expires 1y;
-           add_header Cache-Control "public, immutable";
-           try_files $uri =404;
-       }
-   }
-   ```
-
-4. Valida y recarga Nginx:
-
-   ```bash
-   sudo nginx -t && sudo systemctl reload nginx
-   ```
-
----
-
-### Opción 3: Contenedor Docker (Nginx)
-
-Si prefieres desplegarlo en un contenedor, puedes crear un `Dockerfile` multietapa en la raíz del proyecto (no incluido actualmente en el repositorio) junto con la configuración de Nginx de la opción anterior:
-
-```dockerfile
-FROM node:24-alpine AS build
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci
-COPY . .
-RUN npm run build
-
-FROM nginx:alpine
-COPY --from=build /app/dist/ParkControl/browser /usr/share/nginx/html
-# Asegúrate de incluir un nginx.conf con: try_files $uri $uri/ /index.html;
-EXPOSE 80
-```
-
-Construcción y ejecución:
-
-```bash
-docker build -t parkcontrol-frontend .
-docker run -d -p 8080:80 --name parkcontrol-frontend parkcontrol-frontend
-```
-
----
-
-### Opción 4: Otras plataformas estáticas (Vercel / Cloudflare Pages)
-
-Si usas otra plataforma de hosting estático, configura los siguientes parámetros:
-
-- **Build command:** `npm run build`
-- **Output directory:** `dist/ParkControl/browser`
-- **Node.js version:** `22.22.3+` o `24.x`
-- **SPA Rewrite:** redirigir todas las rutas (`/*`) a `/index.html` con estado `200`.
 
 ---
 
