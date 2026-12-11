@@ -28,7 +28,26 @@
       <p class="text-white text-base sm:text-lg">Consulta disponibilidad por planta y tipo de plaza, revisa la tarifa vigente y accede a promociones validadas por compra sin cerrar el ticket.</p>
       <div class="flex flex-col p-5 gap-4 bg-brand-yellow-50 rounded-xl justify-between ">
         <span class="text-xs sm:text-sm uppercase font-bold">Tarifa Vigente</span>
-        <span class="text-xs sm:text-sm font-bold">0,04 €/min · 5 min cortesía · tope 18 €/24 h · vigente al entrar</span>
+        <span class="text-xs sm:text-sm font-bold">
+          @if (cargando()) {
+            ...
+          } @else {
+            {{ tarifa()?.precio }}€/min
+          }
+           ·
+          @if (cargando()) {
+            ...
+          } @else {
+            {{ tarifa()?.minCortesia }}
+          }
+          min cortesía · tope
+          @if (cargando()) {
+            ...
+          } @else {
+            {{ tarifa()?.topeMaximo }}€/24 h
+          }
+           · vigente al entrar
+        </span>
       </div>
       <div class="w-full flex flex-wrap gap-3">
         <button class="w-full md:w-fit flex items-center gap-2 uppercase text-white text-sm sm:text-base font-bold bg-brand-blue-200 rounded-xl py-3 px-5 hover:bg-brand-blue-300 transition-all cursor-pointer">
@@ -62,7 +81,7 @@
             <div class="flex items-center gap-3 min-w-0">
               <div [class.bg-green-500]="primeraPlantaLibre() > primeraPlantaMax() / 2" [class.bg-orange-500]="primeraPlantaLibre() <= primeraPlantaMax() / 2 && primeraPlantaLibre() > 0" [class.bg-red-500]="primeraPlantaLibre() <= 0" class="size-13 aspect-square rounded-lg shrink-0 self-center"></div>
               <div class="flex flex-col justify-center min-w-0">
-                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate leading-tight">
+                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 truncate leading-tight">
                   @if (cargando()) {
                     ...
                   }
@@ -93,7 +112,7 @@
             <div class="flex items-center gap-3 min-w-0">
               <div [class.bg-green-500]="segundaPlantaLibre() > segundaPlantaMax() / 2" [class.bg-orange-500]="segundaPlantaLibre() <= segundaPlantaMax() / 2 && segundaPlantaLibre() > 0" [class.bg-red-500]="segundaPlantaLibre() <= 0" class="size-13 aspect-square rounded-lg shrink-0 self-center"></div>
               <div class="flex flex-col justify-center min-w-0">
-                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate leading-tight">
+                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 truncate leading-tight">
                   @if (cargando()) {
                     ...
                   }
@@ -124,7 +143,7 @@
             <div class="flex items-center gap-3 min-w-0">
               <div [class.bg-green-500]="terceraPlantaLibre() > terceraPlantaMax() / 2" [class.bg-orange-500]="terceraPlantaLibre() <= terceraPlantaMax() / 2 && terceraPlantaLibre() > 0" [class.bg-red-500]="terceraPlantaLibre() <= 0" class="size-13 aspect-square rounded-lg shrink-0 self-center"></div>
               <div class="flex flex-col justify-center min-w-0">
-                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 dark:text-slate-100 truncate leading-tight">
+                <span class="uppercase text-base sm:text-lg font-extrabold text-slate-900 truncate leading-tight">
                   @if (cargando()) {
                     ...
                   }
@@ -143,7 +162,6 @@
   </div>
 </section>
 
-<!-- SECCIÓN 2: CÓMO FUNCIONA (Reemplaza a "Ventajas") -->
 <section class="flex flex-col gap-8 bg-brand-gray-50 py-12 px-6 sm:px-10 lg:px-15">
   <div class="flex flex-col gap-2">
     <span class="uppercase text-brand-blue-400 font-bold text-sm">Sin tickets de papel</span>
@@ -195,7 +213,6 @@
   </div>
 </section>
 
-<!-- SECCIÓN 3: TIPOS DE PLAZA -->
 <section class="flex flex-col gap-8 bg-white py-12 px-6 sm:px-10 lg:px-15">
   <div class="flex flex-col gap-2">
     <span class="uppercase text-brand-blue-400 font-bold text-sm">3 plantas subterráneas</span>

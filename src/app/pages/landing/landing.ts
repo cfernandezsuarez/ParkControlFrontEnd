@@ -7,6 +7,8 @@ import {
 } from '@lucide/angular';
 import { PlazaService } from '../../services/plazaService';
 import { PlazasOcupacionDTO } from '../../models/dto/plazasDto';
+import { TarifaService } from '../../services/tarifaService';
+import { Tarifa } from '../../models/tarifa';
 
 @Component({
   imports: [
@@ -29,6 +31,7 @@ import { PlazasOcupacionDTO } from '../../models/dto/plazasDto';
 })
 export class Landing implements OnInit {
   private plazaService = inject(PlazaService);
+  private tarifaService = inject(TarifaService);
 
   plazas = signal<number>(0);
   plazasMax = signal<number>(200);
@@ -37,6 +40,7 @@ export class Landing implements OnInit {
   terceraPlantaMax = signal<number>(200);
   plantas = signal<number>(3);
   plazasOcupacion = signal<PlazasOcupacionDTO | null>(null);
+  tarifa = signal<Tarifa | null>(null);
 
   error = signal<string | null>(null);
   cargando = signal<boolean>(false);
@@ -46,28 +50,31 @@ export class Landing implements OnInit {
   terceraPlantaLibre = computed(() => this.plazasOcupacion()?.planta?.tercera?.libres ?? 0);
 
   ngOnInit() {
-    this.cargando.set(true)
-    this.error.set(null)
+    this.cargando.set(true);
+    this.error.set(null);
 
+    // Utilización de forkJoin para hacer varias consultas a la vez
     forkJoin({
       plazasOcupacion: this.plazaService.getPlazasOcupacion(),
       plazasTotales: this.plazaService.getPlazasTotales(),
       planta0Max: this.plazaService.getPlazasTotalesPorPlanta(0),
       plantaMenos1Max: this.plazaService.getPlazasTotalesPorPlanta(-1),
       plantaMenos2Max: this.plazaService.getPlazasTotalesPorPlanta(-2),
+      tarifaVigente: this.tarifaService.getTarifaVigente()
     }).subscribe({
       next: (datos) => {
-        this.plazas.set(datos.plazasOcupacion.total.ocupadas)
-        this.plazasMax.set(datos.plazasTotales)
-        this.plazasOcupacion.set(datos.plazasOcupacion)
-        this.primeraPlantaMax.set(datos.planta0Max)
-        this.segundaPlantaMax.set(datos.plantaMenos1Max)
-        this.terceraPlantaMax.set(datos.plantaMenos2Max)
-        this.cargando.set(false)
+        this.plazas.set(datos.plazasOcupacion.total.ocupadas);
+        this.plazasMax.set(datos.plazasTotales);
+        this.plazasOcupacion.set(datos.plazasOcupacion);
+        this.primeraPlantaMax.set(datos.planta0Max);
+        this.segundaPlantaMax.set(datos.plantaMenos1Max);
+        this.terceraPlantaMax.set(datos.plantaMenos2Max);
+        this.tarifa.set(datos.tarifaVigente);
+        this.cargando.set(false);
       },
       error: () => {
-        this.cargando.set(false)
-        this.error.set('Error al cargar los datos de plazas')
+        this.cargando.set(false);
+        this.error.set('Error al cargar los datos de plazas');
       },
     });
   }
