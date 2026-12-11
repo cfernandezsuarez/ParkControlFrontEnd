@@ -31,12 +31,20 @@ Aplicación web SPA desarrollada con **Angular 22** para la gestión integral de
 1. Clona el repositorio e instala las dependencias:
 
    ```bash
-   git clone https://github.com/cfernandezsuarez/ParkControlFrontEnd
+   git clone https://github.com/cfernandezsuarez/ParkControlFrontEnd.git
    cd ParkControlFrontEnd
    npm install
    ```
+   
+2. Clona el servidor de github:
 
-2. Verifica la URL del backend en `src/environments/environment.ts`:
+```bash
+   git clone https://github.com/cfernandezsuarez/parkcontrol.git
+   cd parkcontrol
+   npm install
+   ```
+
+3. Verifica la URL del backend en `src/environments/environment.ts`:
 
    ```ts
    export const environment = {
@@ -45,7 +53,7 @@ Aplicación web SPA desarrollada con **Angular 22** para la gestión integral de
    };
    ```
 
-3. Arranca el servidor de desarrollo:
+4. Arranca el servidor de desarrollo:
 
    ```bash
    npm start
@@ -59,9 +67,9 @@ En el servidor, inserta estas variables:
    DB_USER=usuario_de_la_base_de_datos;
    ```
 
-4. Abre `http://localhost:4200/` en el navegador.
+5. Abre `http://localhost:4200/` en el navegador.
 
-5. La base de datos se encuentra en el backend en `parkcontrol/src/main/resources/sql/parkcontrol_script.sql`
+6. La base de datos se encuentra en el backend en `parkcontrol/src/main/resources/sql/parkcontrol_script.sql`
 
 ---
 
