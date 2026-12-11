@@ -61,6 +61,8 @@ En el servidor, inserta estas variables:
 
 4. Abre `http://localhost:4200/` en el navegador.
 
+5. La base de datos se encuentra en el backend en `parkcontrol/src/main/resources/sql/parkcontrol_script.sql`
+
 ---
 
 ## Scripts disponibles
