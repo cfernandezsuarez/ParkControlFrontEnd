@@ -14,10 +14,7 @@ import { Tarifa } from '../../models/tarifa';
   imports: [
     RouterLink,
     LucideArrowUpRight,
-    LucideCircleGauge,
     LucideBadgePercent,
-    LucideLockKeyhole,
-    LucideUserGroup,
     LucideAccessibility,
     LucideCarFront,
     LucideZap,
@@ -63,19 +60,19 @@ export class Landing implements OnInit {
       tarifaVigente: this.tarifaService.getTarifaVigente()
     }).subscribe({
       next: (datos) => {
-        this.plazas.set(datos.plazasOcupacion.total.ocupadas);
-        this.plazasMax.set(datos.plazasTotales);
-        this.plazasOcupacion.set(datos.plazasOcupacion);
-        this.primeraPlantaMax.set(datos.planta0Max);
-        this.segundaPlantaMax.set(datos.plantaMenos1Max);
-        this.terceraPlantaMax.set(datos.plantaMenos2Max);
-        this.tarifa.set(datos.tarifaVigente);
-        this.cargando.set(false);
+        this.plazas.set(datos.plazasOcupacion.total.ocupadas)
+        this.plazasMax.set(datos.plazasTotales)
+        this.plazasOcupacion.set(datos.plazasOcupacion)
+        this.primeraPlantaMax.set(datos.planta0Max)
+        this.segundaPlantaMax.set(datos.plantaMenos1Max)
+        this.terceraPlantaMax.set(datos.plantaMenos2Max)
+        this.tarifa.set(datos.tarifaVigente)
+        this.cargando.set(false)
       },
       error: () => {
-        this.cargando.set(false);
-        this.error.set('Error al cargar los datos de plazas');
+        this.cargando.set(false)
+        this.error.set('Error al cargar los datos de plazas')
       },
-    });
+    })
   }
 }
